@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>BFHL API Test</title>
+</head>
+<body>
+  <h2>BFHL API Tester</h2>
+  <textarea id="inputData" rows="4" cols="50">["M","1","334","4","B","@"]</textarea><br><br>
+  <button onclick="sendRequest()">Send</button>
+  <pre id="output"></pre>
+
+  <script>
+    async function sendRequest() {
+      const data = JSON.parse(document.getElementById("inputData").value);
+      const res = await fetch("http://localhost:3000/bfhl", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ data })
+      });
+      const json = await res.json();
+      document.getElementById("output").textContent = JSON.stringify(json, null, 2);
+    }
+  </script>
+</body>
+</html>
